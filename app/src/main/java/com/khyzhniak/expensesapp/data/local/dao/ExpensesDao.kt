@@ -27,7 +27,7 @@ interface ExpensesDao {
     @Upsert
     suspend fun upsertExpense(expense: ExpenseEntity)
 
-    @Delete
-    suspend fun deleteExpense(id : Long)
+    @Query("DELETE FROM expenses WHERE id = :id")
+    suspend fun deleteExpense(id: Long)
 
 }
